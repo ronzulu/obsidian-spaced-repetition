@@ -18,6 +18,42 @@ export class ParsedQuestionInfo {
     }
 }
 
+export function parseTextForInlineCode(str: string): string[] {
+    const result: string[] = [] as string[];
+    const len: number = str.length;
+    let i: number = 0;
+    while (i < len) {
+        const startIdx: number = str.indexOf("`", i);
+        if (startIdx >= 0) {
+            // We found the start of some inline code, but check if any normal text before it
+            if (startIdx > i) {
+                // Normal text before the inline code
+                result.push(str.substring(i, startIdx));
+            }
+            let endIdx: number;
+            if ((startIdx + 1 < len) && (str[startIdx + 1] == "`")) {
+                // We are starting with a double backquote, so we search for the matching end double backquote
+                // (we don't care if there is an intervening single backquote)
+                endIdx = str.indexOf("``", startIdx + 2) + 2;
+            }
+            else {
+                endIdx = str.indexOf("`", startIdx + 2) + 1;
+            }
+
+            // Couldn't find the end delimiter; so extract till end of string
+            if (endIdx < 0) endIdx = len;
+            result.push(str.substring(startIdx, endIdx));
+            i = endIdx;
+        }
+        else {
+            // No inline code remaining
+            result.push(str.substring(i));
+            break;
+        }
+    }
+    return result;
+}
+
 /**
  * Returns flashcards found in `text`
  *
