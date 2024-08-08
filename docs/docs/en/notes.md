@@ -68,6 +68,13 @@ There are also the following relevant options:
 -   [Open a random note for review](user-options.md)
 -   [Open next note automatically after a review](user-options.md)
 
+### Postpone Reviewing Flashcards
+
+When a note is reviewed, you may wish to postpone reviewing the flashcards within the note.
+
+This can be done automatically by using the `After reviewing a note, postpone all of the note's flashcards till after today` 
+[setting](user-options.md#note-settings).
+
 ## Multiple Note Review Decks
 
 By default, there is a single review deck called `#review`.
