@@ -10,6 +10,7 @@ import { LocaleManagerInstance } from "src/lang/locale-manager";
 import { NextNoteReviewHandler } from "src/note/next-note-review-handler";
 import { NoteReviewQueue } from "src/note/note-review-queue";
 import { ReminderManager } from "src/scheduling/reminder-manager";
+import { registerClozeMathMacro } from "src/ui/cloze-math-macro";
 import { createSRCommentHiderExtension } from "src/ui/editor-extension/sr-comment-hider-extension";
 import { REVIEW_QUEUE_VIEW_TYPE } from "src/ui/obsidian-ui-components/item-views/review-queue-list-view";
 import { UIManager } from "src/ui/ui-manager";
@@ -49,6 +50,9 @@ export default class SRPlugin extends Plugin {
             );
 
             this.app.workspace.onLayoutReady(async () => {
+                // Teach MathJax the \cloze macro so \cloze{answer}{hint} renders in note preview.
+                void registerClozeMathMacro();
+
                 this.dataManager.loadData();
 
                 // Set the preferred locale if it is not the default

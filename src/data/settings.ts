@@ -53,6 +53,8 @@ export interface SRSettings {
     showNoteStatusBarItem: boolean;
     showUpdateAvailableStatusBarItem: boolean;
     initiallyExpandAllSubdecksInTree: boolean;
+    rememberDeckTreeState: boolean;
+    deckTreeCollapsedState: Record<string, boolean>;
     showContextInCards: boolean;
     showIntervalInReviewButtons: boolean;
     flashcardHeightPercentage: number;
@@ -144,6 +146,8 @@ export const DEFAULT_SETTINGS: SRSettings = {
     showNoteStatusBarItem: true,
     showUpdateAvailableStatusBarItem: true,
     initiallyExpandAllSubdecksInTree: true,
+    rememberDeckTreeState: false,
+    deckTreeCollapsedState: {},
     showContextInCards: true,
     showIntervalInReviewButtons: true,
     flashcardHeightPercentage: 60,
@@ -235,9 +239,13 @@ export function upgradeSettings(settings: SRSettings) {
         settings.scheduleDataVaultLocation = DEFAULT_SETTINGS.scheduleDataVaultLocation;
     }
 
-    if (settings.fsrsDesiredRetention === null || settings.fsrsDesiredRetention === undefined) {
+    if (!Number.isFinite(settings.fsrsDesiredRetention)) {
         settings.fsrsDesiredRetention = DEFAULT_SETTINGS.fsrsDesiredRetention;
     }
+    settings.fsrsDesiredRetention = Math.max(
+        0.3,
+        Math.min(settings.fsrsDesiredRetention, 1 - Number.EPSILON),
+    );
 
     // Only published reminder settings are upgraded here. We deliberately do not preserve
     // unpublished draft field names from this feature branch, so the shipped schema stays clean.
@@ -287,6 +295,14 @@ export function upgradeSettings(settings: SRSettings) {
         settings.reviewReminderBounceDock === undefined
     ) {
         settings.reviewReminderBounceDock = DEFAULT_SETTINGS.reviewReminderBounceDock;
+    }
+
+    if (settings.rememberDeckTreeState === null || settings.rememberDeckTreeState === undefined) {
+        settings.rememberDeckTreeState = DEFAULT_SETTINGS.rememberDeckTreeState;
+    }
+
+    if (settings.deckTreeCollapsedState === null || settings.deckTreeCollapsedState === undefined) {
+        settings.deckTreeCollapsedState = {};
     }
 }
 
