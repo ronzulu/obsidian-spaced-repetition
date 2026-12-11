@@ -48,12 +48,12 @@
         text-decoration: none !important;
         color: var(--text-normal) !important;
     }
-    
+
     & .sr-content .sr-mcq-option:hover {
         background-color: var(--background-modifier-hover);
         border-color: var(--interactive-accent);
     }
-    
+
     & .sr-content .sr-mcq-selected {
         background-color: var(--background-modifier-active);
         border-color: var(--interactive-accent);
@@ -63,6 +63,10 @@
         background-color: var(--text-success, var(--color-green, #4caf50));
         color: white !important;
         border-color: var(--text-success, var(--color-green, #4caf50));
+    }
+
+    & .sr-content .sr-mcq-hidden {
+        display: none;
     }
 
     & .sr-content .sr-mcq-wrong {
