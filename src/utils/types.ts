@@ -41,3 +41,7 @@ export function mapRecord<T, U, V extends string | number | symbol>(
 }
 
 export type TabViewType = { type: string; viewCreator: ViewCreator };
+
+export function frontmatterAsMap(frontmatter: unknown): Record<string, unknown> {
+    return frontmatter as Record<string, unknown>;
+}

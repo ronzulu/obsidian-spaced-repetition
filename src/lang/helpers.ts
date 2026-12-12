@@ -1,6 +1,7 @@
 import { IBaseLocale } from "src/lang/base-locale";
 import en from "src/lang/locale/en";
 import { LocaleManager, LocaleManagerInstance } from "src/lang/locale-manager";
+import { valueToString } from "src/utils/strings";
 
 // Initialize the locale manager
 LocaleManagerInstance.instance = new LocaleManager();
@@ -24,7 +25,10 @@ function insertParameters(translation: string, params: Record<string, unknown>):
 
         for (let i = 0; i < names.length; i++) {
             const name: string = names[i];
-            const value: string = `${vals[i]}`; // Force string conversion of value
+
+            // The caller should only be passing primitives in the vals array, but if they don't it's better to show it as JSON
+            // rather than rendering as "[object Object]"
+            const value = valueToString(vals[i]);
 
             // Replace name with value
             result = result.replace("${" + name + "}", value);

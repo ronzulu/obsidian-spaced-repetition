@@ -235,7 +235,7 @@ export class CardContainer {
         listItems.forEach((li, index) => {
             li.addClass("sr-mcq-option");
 
-            const checkbox = li.querySelector("input[type='checkbox']") as HTMLInputElement | null;
+            const checkbox = li.querySelector<HTMLInputElement>("input[type='checkbox']");
             if (checkbox) {
                 checkbox.addClass("sr-mcq-hidden");
 

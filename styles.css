@@ -189,6 +189,9 @@
     color: white !important;
     border-color: var(--text-success, var(--color-green, #4caf50));
   }
+  & .sr-content .sr-mcq-hidden {
+    display: none;
+  }
   & .sr-content .sr-mcq-wrong {
     background-color: var(--text-error, var(--color-red, #f44336));
     color: white !important;

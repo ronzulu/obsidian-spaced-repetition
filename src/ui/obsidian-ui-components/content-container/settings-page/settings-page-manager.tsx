@@ -177,8 +177,8 @@ export class SettingsPageManager {
                             this.dataManager,
                             pageType,
                             this.display,
-                            this.openPage.bind(this),
-                            this.scrollListener.bind(this),
+                            (pageType) => this.openPage(pageType),
+                            (scrollPosition) => this.scrollListener(scrollPosition),
                         ),
                     );
                     break;
@@ -191,11 +191,12 @@ export class SettingsPageManager {
                             this.dataManager,
                             pageType,
                             this.didReadMultilineEndMarkerWarning,
-                            this.applySettingsUpdate.bind(this),
+                            (callback) => this.applySettingsUpdate(callback),
                             this.display,
-                            this.openPage.bind(this),
-                            this.scrollListener.bind(this),
-                            this.changeMultilineEndMarkerWarningState.bind(this),
+                            (pageType) => this.openPage(pageType),
+                            (scrollPosition) => this.scrollListener(scrollPosition),
+                            (endMarkerWarning) =>
+                                this.changeMultilineEndMarkerWarningState(endMarkerWarning),
                         ),
                     );
                     break;
@@ -207,10 +208,10 @@ export class SettingsPageManager {
                             this.settingsManager,
                             this.dataManager,
                             pageType,
-                            this.applySettingsUpdate.bind(this),
+                            (callback) => this.applySettingsUpdate(callback),
                             this.display,
-                            this.openPage.bind(this),
-                            this.scrollListener.bind(this),
+                            (pageType) => this.openPage(pageType),
+                            (scrollPosition) => this.scrollListener(scrollPosition),
                         ),
                     );
                     break;
@@ -229,7 +230,7 @@ export class SettingsPageManager {
                             (pageType: SettingsPageType) => {
                                 this.openPage(pageType);
                             },
-                            this.scrollListener.bind(this),
+                            (scrollPosition) => this.scrollListener(scrollPosition),
                         ),
                     );
                     break;
@@ -242,10 +243,10 @@ export class SettingsPageManager {
                             this.dataManager,
                             this.uiManager,
                             pageType,
-                            this.applySettingsUpdate.bind(this),
+                            (callback) => this.applySettingsUpdate(callback),
                             this.display,
-                            this.openPage.bind(this),
-                            this.scrollListener.bind(this),
+                            (pageType) => this.openPage(pageType),
+                            (scrollPosition) => this.scrollListener(scrollPosition),
                         ),
                     );
                     break;
@@ -257,10 +258,10 @@ export class SettingsPageManager {
                             this.settingsManager,
                             this.dataManager,
                             pageType,
-                            this.applySettingsUpdate.bind(this),
+                            (callback) => this.applySettingsUpdate(callback),
                             this.display,
-                            this.openPage.bind(this),
-                            this.scrollListener.bind(this),
+                            (pageType) => this.openPage(pageType),
+                            (scrollPosition) => this.scrollListener(scrollPosition),
                         ),
                     );
                     break;
@@ -272,8 +273,8 @@ export class SettingsPageManager {
                             this.settingsManager,
                             this.dataManager,
                             pageType,
-                            this.openPage.bind(this),
-                            this.scrollListener.bind(this),
+                            (pageType) => this.openPage(pageType),
+                            (scrollPosition) => this.scrollListener(scrollPosition),
                         ),
                     );
                     break;
