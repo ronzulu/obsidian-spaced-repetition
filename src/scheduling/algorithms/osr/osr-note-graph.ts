@@ -15,6 +15,12 @@ export interface NoteLinkStat {
     totalLinkCount: number;
 }
 
+interface PagerankGraph {
+    rank(damping: number, tolerance: number, callback: (node: string, rank: number) => void): void;
+    link(source: string, target: string, weight: number): void;
+    reset(): void;
+}
+
 export class OsrNoteGraph {
     private vaultNoteLinkInfoFinder: IOsrVaultNoteLinkInfoFinder;
     // Key: targetFilename
@@ -32,10 +38,13 @@ export class OsrNoteGraph {
     reset() {
         this.incomingLinks = {};
         this.pageranks = {};
-        graph.reset();
+        const pagerankGraph = graph as PagerankGraph;
+        pagerankGraph.reset();
     }
 
     processLinks(path: string) {
+        const pagerankGraph = graph as PagerankGraph;
+
         if (this.incomingLinks[path] === undefined) {
             this.incomingLinks[path] = [];
         }
@@ -53,7 +62,7 @@ export class OsrNoteGraph {
                     linkCount,
                 });
 
-                graph.link(path, targetPath, linkCount);
+                pagerankGraph.link(path, targetPath, linkCount);
             }
         }
     }
@@ -89,7 +98,9 @@ export class OsrNoteGraph {
     }
 
     generatePageRanks() {
-        graph.rank(0.85, 0.000001, (node: string, rank: number) => {
+        const pagerankGraph = graph as PagerankGraph;
+
+        pagerankGraph.rank(0.85, 0.000001, (node: string, rank: number) => {
             this.pageranks[node] = rank * 10000;
         });
     }

@@ -5,6 +5,7 @@ import { StorageType } from "src/data/data-store/base/data-store";
 import { IFileModifier as IFileModifier } from "src/data/data-store/base/file-modifier";
 import { t } from "src/lang/helpers";
 import SRPlugin from "src/main";
+import { frontmatterAsMap } from "src/utils/types";
 
 // TODO: Implement this for each data store
 
@@ -81,11 +82,12 @@ export class NoteDataFileModifier implements IFileModifier {
     ) {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         await this.plugin.app.fileManager.processFrontMatter(file, (frontmatter: any) => {
-            delete frontmatter["sr-due"];
+            const frontmatterMap = frontmatterAsMap(frontmatter);
+            delete frontmatterMap["sr-due"];
 
-            delete frontmatter["sr-interval"];
+            delete frontmatterMap["sr-interval"];
 
-            delete frontmatter["sr-ease"];
+            delete frontmatterMap["sr-ease"];
         });
 
         if (deleteTags) {
@@ -113,7 +115,8 @@ export class NoteDataFileModifier implements IFileModifier {
     async removeTagsFromFrontmatter(vault: Vault, file: TFile, tagsToDelete: string[]) {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         await this.plugin.app.fileManager.processFrontMatter(file, (frontmatter: any) => {
-            frontmatter["tags"] = (frontmatter["tags"] as string[]).filter((tag: string) => {
+            const frontmatterMap = frontmatterAsMap(frontmatter);
+            frontmatterMap["tags"] = (frontmatterMap["tags"] as string[]).filter((tag: string) => {
                 let deleteTag = false;
                 for (const tagToDelete of tagsToDelete.sort((a, b) => b.length - a.length)) {
                     if (tag.startsWith(tagToDelete.replace("#", ""))) {

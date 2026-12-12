@@ -8,7 +8,11 @@ import {
     Vault,
 } from "obsidian";
 
-import { parseObsidianFrontmatterTag, TextDirection } from "src/utils/strings";
+import {
+    formatVarTypeUnknown,
+    parseObsidianFrontmatterTag,
+    TextDirection,
+} from "src/utils/strings";
 
 /**
  * Represents a file from the Obsidian vault with some additional functionality for reading tags
@@ -86,25 +90,27 @@ export abstract class SRTFile implements ISRFile {
     /**
      * Gets the frontmatter from the file cache.
      *
+     * Note that because there are no actual await statements, the function declaration does not have the
+     * async keyword, even though it returns a promise.
+     *
      * @returns {Promise<Map<string, string>>} - A promise that resolves with the frontmatter from the file.
      */
-    async getFrontmatter(): Promise<Map<string, string>> {
+    getFrontmatter(): Promise<Map<string, string>> {
+        const result: Map<string, string> = new Map<string, string>();
         const fileCachedData = this.metadataCache.getFileCache(this.file);
 
         if (!fileCachedData || !fileCachedData.frontmatter) {
-            return new Map<string, string>();
+            return Promise.resolve(result);
         }
 
         const frontmatter: FrontMatterCache = fileCachedData.frontmatter;
-        const result: Map<string, string> = new Map<string, string>();
 
         for (const [key, value] of Object.entries(frontmatter)) {
-            const v = Array.isArray(value) && value.length > 0 ? value[0] : value;
-            const vStr: string = v + "";
+            const vStr: string = formatVarTypeUnknown(value);
             result.set(key, vStr);
         }
 
-        return result;
+        return Promise.resolve(result);
     }
 
     /**

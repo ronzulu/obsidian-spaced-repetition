@@ -281,3 +281,43 @@ export function includedSeparator(text: string, separators: string[]): string | 
     sep.sort((a, b) => (a.includes(b) || b.includes(a) ? b.length - a.length : 0));
     return sep[0];
 }
+
+/**
+ * This formats a value of any type as a string.
+ *
+ * This is useful in cases where the value is expected to be a primitive, but needs reasonable fallbacks
+ * when it isn't.
+ *
+ * Primitives (strings, numbers, boolean) - simply converted to a string
+ * Array - only the first element is formatted
+ * Objects - formatted as JSON
+ *
+ * @param value
+ */
+export function formatVarTypeUnknown(value: unknown): string {
+    let v: unknown;
+    if (Array.isArray(value)) {
+        v = value.length > 0 ? (value as unknown[])[0] : undefined;
+    } else {
+        v = value;
+    }
+
+    return valueToString(v);
+}
+
+export function valueToString(v: unknown): string {
+    switch (typeof v) {
+        case "string":
+            return v;
+        case "number":
+        case "boolean":
+        case "bigint":
+        case "symbol":
+        case "undefined":
+            return String(v);
+        case "function":
+            return "[Function]";
+        case "object":
+            return v === null ? "null" : JSON.stringify(v);
+    }
+}
