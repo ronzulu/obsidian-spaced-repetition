@@ -5,3 +5,9 @@ styles.css
 pnpm-lock.yaml
 docs/vaults/
 tests/vaults/
+
+# The prettier changes the whitespace in the multiple choice question regarding paris
+# Using the directive:
+# <!-- prettier-ignore -->
+# Did not work, and therefore needed to disable the prettier for this file
+docs/docs/en/flashcards/q-and-a-cards.md
