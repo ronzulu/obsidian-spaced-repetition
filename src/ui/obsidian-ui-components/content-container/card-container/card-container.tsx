@@ -63,6 +63,8 @@ export class CardContainer {
         showAnswerHandler: () => void,
         jumpToCurrentCardHandler: () => Promise<void>,
         displayCurrentCardInfoNoticeHandler: () => void,
+        undoLastActionHandler: () => Promise<void>,
+        redoLastUndoneActionHandler: () => Promise<void>,
         closeModal?: () => void,
     ) {
         // Init properties
@@ -102,6 +104,8 @@ export class CardContainer {
                     },
                 ).open();
             },
+            undoLastActionHandler,
+            redoLastUndoneActionHandler,
             closeModal,
         );
 
@@ -165,6 +169,16 @@ export class CardContainer {
         } else {
             activeDocument.removeEventListener("keydown", this._keydownHandler);
         }
+    }
+
+    /**
+     * Sets whether there is an action to undo / redo (enables the undo button and menu items)
+     *
+     * @param canUndo
+     * @param canRedo
+     */
+    public setUndoAvailable(canUndo: boolean, canRedo: boolean) {
+        this.toolbar.setUndoAvailable(canUndo, canRedo);
     }
 
     public async drawCardFront(sessionData: SessionData, settings: SRSettings) {
