@@ -6,6 +6,7 @@ import { ISRFile, SRTFile } from "src/data/data-structures/file/sr-file";
 import { RepItemScheduleInfo } from "src/scheduling/algorithms/base/rep-item-schedule-info";
 import { RepItemScheduleInfoOsr } from "src/scheduling/algorithms/osr/rep-item-schedule-info-osr";
 import { formatDate } from "src/utils/dates";
+import { frontmatterAsMap } from "src/utils/types";
 
 /**
  * Represents a file from the Obsidian vault with some additional functionality for scheduling data.
@@ -69,9 +70,10 @@ export class SRNoteTFile extends SRTFile implements ISRNoteTFile {
 
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         await this.fileManager.processFrontMatter(this.tfile, (frontmatter: any) => {
-            frontmatter["sr-due"] = dueString;
-            frontmatter["sr-interval"] = interval;
-            frontmatter["sr-ease"] = ease;
+            const frontmatterMap = frontmatterAsMap(frontmatter);
+            frontmatterMap["sr-due"] = dueString;
+            frontmatterMap["sr-interval"] = interval;
+            frontmatterMap["sr-ease"] = ease;
         });
     }
 
@@ -96,7 +98,8 @@ export class SRNoteTFile extends SRTFile implements ISRNoteTFile {
         const id = crypto.randomUUID();
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         await this.fileManager.processFrontMatter(this.tfile, (frontmatter: any) => {
-            frontmatter["sr-id"] = id;
+            const frontmatterMap = frontmatterAsMap(frontmatter);
+            frontmatterMap["sr-id"] = id;
         });
         return id;
     }

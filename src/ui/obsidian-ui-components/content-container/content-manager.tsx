@@ -108,8 +108,12 @@ export default class ContentManager {
 
         this.deckContainer = new DeckContainer(
             parentEl,
-            this._changeReviewMode.bind(this),
-            this._startReviewOfDeck.bind(this),
+            (reviewMode) => {
+                void this._changeReviewMode(reviewMode);
+            },
+            (deck) => {
+                void this._startReviewOfDeck(deck);
+            },
             closeModal,
         );
 
@@ -118,14 +122,20 @@ export default class ContentManager {
             this.plugin,
             this.settings,
             parentEl,
-            this._deleteCurrentCard.bind(this),
-            this._showDecksList.bind(this),
-            this._doEditQuestionText.bind(this),
-            this._processReview.bind(this),
-            this._skipCurrentCard.bind(this),
-            this._showAnswer.bind(this),
-            this._jumpToCurrentCard.bind(this),
-            this._displayCurrentCardInfoNotice.bind(this),
+            () => this._deleteCurrentCard(),
+            () => this._showDecksList(),
+            () => {
+                void this._doEditQuestionText();
+            },
+            (reviewResponse) => this._processReview(reviewResponse),
+            () => {
+                void this._skipCurrentCard();
+            },
+            () => {
+                void this._showAnswer();
+            },
+            () => this._jumpToCurrentCard(),
+            () => this._displayCurrentCardInfoNotice(),
             closeModal,
         );
     }
@@ -368,7 +378,7 @@ export default class ContentManager {
             this.sessionData,
             this.reviewMode,
             this.settings,
-            this._determineButtonSchedule.bind(this),
+            (reviewResponse) => this._determineButtonSchedule(reviewResponse),
         );
     }
 
@@ -404,7 +414,7 @@ export default class ContentManager {
                             this.sessionData,
                             this.reviewMode,
                             this.settings,
-                            this._determineButtonSchedule.bind(this),
+                            (reviewResponse) => this._determineButtonSchedule(reviewResponse),
                         );
                     }
                 }
